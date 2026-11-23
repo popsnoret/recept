@@ -7,17 +7,23 @@
 
 ## Om appen
 
-Dina recept är en minimalistisk receptapp för personer som vill samla recept från olika källor på ett och samma ställe. Appen gör det enklare att hitta recept, samla personliga favoriter och hålla ordning på sin egen receptsamling – utan reklam eller onödiga funktioner.
-
-Appen har en egen backend och databas där användarkonton och recept sparas separat för varje användare.
+Dina recept är en app där du kan samla dina recept på ett ställe. Du kan skapa ett konto, lägga till egna recept, redigera dem och spara favoriter. Recepten sparas på ditt konto så att du enkelt hittar dem igen. Appen har en egen backend och databas där användarkonton och recept sparas separat för varje användare.
 
 ## Funktioner
 
 - Registrering och inloggning
 - Skapa, visa, redigera och ta bort recept
-- Visa recept med ingredienser och instruktioner
-- Spara recept kopplade till det egna användarkontot
-- Hantera personliga favoriter
+- Favoritmarkera recept
+
+## Skärmar och data
+
+- **Registrering och inloggning:** Skapa konto och logga in med e-post och lösenord.
+- **Startsida:** Lista med användarens sparade recept.
+- **Detaljsida för recept:** Namn, kategori, tillagningstid, antal portioner, ingredienser och instruktioner.
+- **Formulär för att lägga till och/eller redigera recept:** Formulär för att skapa och ändra recept.
+- **Profil:** Användarens kontoinformation och inställningar.
+
+Varje recept kopplas till användaren som har skapat det. Användarkonton och recept sparas i MySQL-databasen och finns kvar även efter att appen har stängts.
 
 ## Vidare utveckling
 
@@ -30,16 +36,6 @@ Funktioner som kan läggas till i framtiden:
 - Importera recept via skanning
 - Logga när ett recept har lagats och lägga till egna anteckningar och betyg
 
-## Skärmar och data
-
-- **Registrering och inloggning:** Skapa konto och logga in med e-post och lösenord.
-- **Startsida:** Lista med användarens sparade recept.
-- **Detaljsida för recept:** Namn, kategori, tillagningstid, antal portioner, ingredienser och instruktioner.
-- **Lägg till/redigera recept:** Formulär för att skapa och ändra recept.
-- **Profil:** Användarens kontoinformation och inställningar.
-
-Varje recept kopplas till användaren som har skapat det. Användarkonton och recept sparas i MySQL-databasen och finns kvar även efter att appen har stängts.
-
 ## Teknik
 
 - **React Native** – mobilapp
@@ -51,12 +47,12 @@ Varje recept kopplas till användaren som har skapat det. Användarkonton och re
 - **Docker och Docker Compose** – containerisering och driftsättning
 - **GitHub Actions** – automatiserad testning och deployment
 - **AWS EC2** – server för backend och databas
-- **Nginx** – reverse proxy
-- **DuckDNS och Let's Encrypt** – domän och HTTPS
+- **Nginx** – hanterar trafik till backend
+- **DuckDNS och Let's Encrypt** – domän och SSL-certifikat för HTTPS
 
 ## CI/CD
 
-Projektet använder GitHub Actions för Continuous Integration (CI) och Continuous Deployment (CD).
+GitHub Actions används för Continuous Integration (CI) och Continuous Deployment (CD).
 
 Vid push till `main` körs automatiskt följande steg:
 
@@ -69,7 +65,7 @@ Vid push till `main` körs automatiskt följande steg:
 
 Vid pull requests till `main` körs testerna och Docker-bygget, men ingen deployment genomförs.
 
-På så sätt kontrolleras koden automatiskt innan en ny version driftsätts.
+Om testerna går igenom kan en ny version driftsättas automatiskt.
 
 ## Deployment
 
@@ -85,12 +81,51 @@ Deployment av backend sker automatiskt via GitHub Actions när ändringar pushas
 
 ## Lokal utveckling
 
-För att köra projektet lokalt behöver du installera Node.js, npm och Expo.
+För att köra projektet lokalt behöver du installera **Node.js 22**, npm och **Docker Desktop**.
 
-1. Klona repot.
-2. Installera beroenden i appens och backendens mappar.
-3. Konfigurera miljövariabler för backend och databas.
-4. Starta backend och databas.
-5. Starta Expo-appen.
+### Starta projektet
 
-Se till att använda en lokal API-adress i appens konfiguration när du utvecklar lokalt.
+1. Klona repot och gå till projektmappen:
+
+   ```bash
+   git clone https://github.com/popsnoret/recept.git
+   cd recept
+   ```
+
+2. Installera mobilappens dependencies:
+
+   ```bash
+   npm ci
+   ```
+
+3. Installera backendens dependencies:
+
+   ```bash
+   cd backend
+   npm ci
+   cd ..
+   ```
+
+4. Konfigurera eventuellt miljövariabler för backend och databas i en `.env`-fil.
+
+5. Starta backend och databas:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+6. Starta Expo:
+
+   ```bash
+   npx expo start
+   ```
+
+   Vid nätverksproblem kan du använda:
+
+   ```bash
+   npx expo start --tunnel
+   ```
+
+7. Skanna QR-koden med Expo Go på mobilen för att öppna appen.
+
+**Obs!** Vid lokal utveckling behöver appens API-adress vara inställd så att den kan nå backend. Använd datorns lokala IP-adress om du testar på en fysisk mobil.
