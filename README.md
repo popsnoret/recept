@@ -91,11 +91,8 @@ För att köra projektet lokalt behöver du installera **Node.js 22**, npm och *
    git clone https://github.com/popsnoret/recept.git
    ```
 
-   ´´´bash
+   ```bash
    cd recept
-
-   ```
-
    ```
 
 2. Installera mobilappens dependencies:
